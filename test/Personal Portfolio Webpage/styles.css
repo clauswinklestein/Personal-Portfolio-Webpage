@@ -1,0 +1,487 @@
+/* Custom properties/variables */
+:root {
+    --main-white: #f0f0f0;
+    --main-red: #be3144;
+    --main-blue: #45567d;
+    --main-gray: #303841;
+}
+
+/* Dark mode styles */
+:root {
+  --bg-color: #f0f0f0;
+  --text-color: #333;
+  --nav-bg-color: #be3144;
+  --project-bg-color: #fff;
+  --project-text-color: #000;
+  --contact-bg-color: #45567d;
+  --footer-bg-color: #303841;
+}
+
+[data-theme="dark"] {
+  --bg-color: #1a1a1a;
+  --text-color: #f0f0f0;
+  --nav-bg-color: #8a2230;
+  --project-bg-color: #2d2d2d;
+  --project-text-color: #f0f0f0;
+  --contact-bg-color: #2c3c5a;
+  --footer-bg-color: #1d242c;
+}
+
+/* Update existing styles to use CSS variables */
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.nav {
+  background-color: var(--nav-bg-color);
+}
+
+.project {
+  background-color: var(--project-bg-color);
+  color: var(--project-text-color);
+}
+
+.contact-section {
+  background-color: var(--contact-bg-color);
+}
+
+footer {
+  background-color: var(--footer-bg-color);
+}
+
+/* Dark mode toggle button */
+.dark-mode-toggle {
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+  font-size: 1.5rem;
+  padding: 0.5rem;
+}
+
+/* Adjust the welcome section for dark mode */
+.welcome-section {
+  background: linear-gradient(62deg, var(--nav-bg-color) 0%, var(--contact-bg-color) 100%);
+}
+
+/* Base reset */
+* {
+    margin: 0;
+    padding: 0;
+}
+
+/* box-sizing and font sizing */
+*,
+*::before
+*::after {
+    box-sizing: inherit;
+}
+
+/* Note: the CSS for the html selector sets the box-sizing model to border-box for better layout 
+calculations, adjusts the base font size to simplify rem unit calculations, and enables smooth scrolling 
+behavior for anchor links. */
+html {
+    box-sizing: border-box;
+    
+    /* Set font size for easy rem calculations
+    * default document font size = 16px, 1rem = 16px, 100% = 16px
+    * (100%/ 16px) * 10 = 62.5%, 1rem = 10px, 62.5% = 10px
+    */
+    font-size: 62.5%;
+    scroll-behavior: smooth;
+}
+
+/* A few media query to set some font sizes at different screen sizes.
+* This helps automate a bit of responsiveness
+* This trick is to use the rem unit for size values, margin and padding.
+* Because rem is relative to the document font size
+* when we scale up or down the font size on the document
+* it will affect all properties using rem units for the values.
+*/
+
+/* I am using the em unit for breakpoints
+* The calculation is the following
+* screen size divided by browser base font size
+* As an example: a breakpoint at 980px
+* 980px / 16px = 61.25em
+
+/* 1200px / 16px = 75em */
+@media (max-width: 75em) {
+    html {
+        font-size: 60%;
+    }
+}
+
+/* 980px / 16px = 61.25em */
+@media (max-width: 61.25em) {
+    html {
+        font-size: 58%;
+    }
+}
+
+/* 460px / 16px = 28.75em */
+@media (max-width: 28.75em) {
+    html {
+        font-size: 55%;
+    }
+}
+
+/* Base styles */
+
+/* Note: This CSS rule sets the overall text styling for the body element, including the font family, 
+size, weight, line height, and text color. */
+body {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.8em; /* 18px */
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--main-white);
+}
+
+/* Note: This CSS rule defines the font family, font weight, and text alignment for both h1 and h2 
+elements. The use of a shared rule for multiple selectors helps maintain consistent styling across 
+different heading levels. */
+h1,
+h2 {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 700;
+    text-align: center;
+}
+
+/* Note: This CSS rule defines the font family, font weight, and text alignment for both h1 and h2 
+elements. The use of a shared rule for multiple selectors helps maintain consistent styling across 
+different heading levels. */
+h1 {
+    font-size: 6rem;
+}
+
+/* Note: This CSS rule specifically targets h2 elements and adjusts their font size to 4.2 rem, 
+providing a consistent and defined size for all h2 headings on the webpage. */
+h2 {
+    font-size: 4.2rem;
+}
+
+/* Note: This CSS rule targets all ul elements and removes the default list styling, providing a 
+cleaner and customized appearance for unordered lists on the webpage. */
+ul {
+    list-style: none;
+}
+
+/* Note: This CSS rule targets all anchor (<a>) elements on the webpage, removing the default underline 
+and setting the text color to a specific white color defined by the CSS variable. */
+a {
+    text-decoration: none;
+    color: var(--main-white);
+}
+
+/* Note: This CSS rule targets all img elements on the webpage, making them block-level elements and 
+ensuring they take up the full width of their container. */
+img {
+    display: block;
+    width: 100%;
+}
+
+/* nav */
+
+/* Note: This CSS rule defines a fixed navigation bar that spans the full width of the viewport, is 
+positioned at the top-left, has a red background, and features a subtle box shadow. */
+.nav {
+    display: flex;
+    justify-content: flex-end;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: var(--main-red);
+    box-shadow: 0 2px 0 rgba(0, 0 , 0, 0.4);
+    z-index: 10;
+}
+
+/* Note: this CSS rule defines a flex container (.nav-list) that arranges its child elements in a 
+horizontal row. */
+.nav-list {
+    display: flex;
+    margin-right: 2rem;
+}
+
+/* Note: When the screen width is 28.75em or less, this media query adjusts the layout of the 
+navigation. */
+@media (max-width: 28.75em) {
+    .nav {
+        justify-content: center;
+    }
+
+    .nav-list {
+        margin: 0 1rem;
+    }
+}
+
+/* Note: The .nav-list a selector defines the styling for anchor elements (a) within the .nav-list 
+class. */
+.nav-list a {
+    display: block;
+    font-size: 2.2rem;
+    padding: 2rem;
+}
+
+/* Note: The .nav-list a:hover selector defines the styling for anchor elements (a) within the 
+.nav-list class when they are being hovered over. */
+.nav-list a:hover {
+    background: var(--main-blue);
+}
+
+/* Welcome section */
+
+/* Note: The .welcome-section selector styles a container element, making it a full-height flex container 
+with centered content both vertically and horizontally. */
+.welcome-section {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100vh;
+    background-color: #000;
+    background-image: linear-gradient(62deg, #3a3d40 0%, #181719 100%);
+}
+
+/* Note: The .welcome-section > p selector styles a paragraph element within the .welcome-section 
+container. */
+.welcome-section > p {
+    font-size: 3rem;
+    font-weight: 200;
+    font-style: italic;
+    color: var(--main-red);
+}
+
+/* Project section */
+
+/* Note: The .projects-section selector styles a section of the webpage. The text content inside this 
+section will be centered, and the section will have substantial padding (10rem top and bottom, 2rem 
+left and right). */
+.projects-section {
+    text-align: center;
+    padding: 10rem 2rem;
+    background-color: var(--main-blue);
+}
+
+/* Note: The .projects-section-header selector styles a header within the projects section. */
+.projects-section-header {
+    max-width: 640px;
+    margin: 0 auto 6rem auto;
+    border-bottom: 0.2rem solid var(--main-white);
+}
+
+/* Note: edia query adjusts the font size of .projects-section-header to 4rem when the viewport width 
+is 28.75em or smaller, providing a responsive design for smaller devices. */
+@media (max-width: 28.75em) {
+    .projects-section-header {
+        font-size: 4rem;
+    }
+}
+
+/* "Automatic" image grid using no media queries */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px , 1fr));
+    grid-gap: 4rem;
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    margin-bottom: 6rem;
+}
+
+/* Note: This media query adjusts the padding of .projects-section and the grid layout of .projects-grid 
+for better presentation on screens with a width of 30.625em or smaller, optimizing the layout for smaller 
+devices. */
+@media (max-width: 30.625em) {
+    .projects-section {
+        padding: 6rem 1rem;
+    }
+
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Note: the CSS for the "project" class sets a custom background color, applies a subtle box shadow for 
+a sense of elevation, and rounds the corners with a border radius. */
+.project {
+    background: var(--main-gray);
+    box-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+    border-radius: 2px;
+}
+
+/* Note: the CSS for the "code" class sets a custom text color and adds a smooth transition effect to 
+the color property, providing a gradual and visually pleasing change when the color is altered. This 
+type of transition is often used to create smooth and polished animations or changes in the appearance 
+of elements on a webpage. */
+.code {
+    color: var(--main-gray);
+    transition: color 0.3s ease-out;
+}
+
+/* Note: The CSS selector is used to change the text color of elements with the class "code" when they 
+are nested within elements with the class "project," and the "project" element is in a hover state. */
+.project:hover .code {
+    color: #ff7f50;
+}
+
+/* Note: The CSS for the "project-image" class makes the image responsive by setting its height to take 
+up 100% of the parent container's height minus a specified margin and setting its width to 100% of the 
+parent container's width. The object-fit: cover; ensures that the image covers the entire container 
+while maintaining its aspect ratio. */
+.project-image {
+    height: calc(100% - 6.8rem);
+    width: 100%;
+    object-fit: cover;
+}
+
+/* Note: The CSS for the "project-title" class sets the font size of the text to 2rem and adds padding 
+around the text, creating spacing within the element. */
+.project-title {
+    font-size: 2rem;
+    padding: 2rem 0.5rem;
+}
+
+/* Note: The CSS for the "btn" class configures the display property to inline-block, sets padding for 
+spacing within the button, and adds a border radius for rounded corners. */
+.btn {
+    display: inline-block;
+    padding: 1rem 2rem;
+    border-radius: 2px;
+}
+
+/* Note: The CSS for the "btn-show-all" class sets the font size of the text, defines a background color 
+using a CSS variable, and adds a smooth transition effect to the background property. */
+.btn-show-all {
+    font-size: 2rem;
+    background: var(--main-gray);
+    transition: background 0.3s ease-out;
+}
+
+/* Note: The CSS for the ".btn-show-all:hover" selector changes the background color of elements with 
+the class "btn-show-all" when the user hovers over them. The background color changes to the value 
+specified in the --main-red variable, likely indicating an active or interactive state. */
+.btn-show-all:hover {
+    background: var(--main-red);
+}
+
+/* Note: The CSS for the .btn-show-all:hover > i selector applies a horizontal translation to i elements 
+that are direct children of elements with the class "btn-show-all" when the parent is in a hover state. */
+.btn-show-all:hover > i {
+    transform: translateX(2px);
+}
+
+/* Note: The CSS for the .btn-show-all > i selector sets styling properties for direct child i elements 
+of elements with the class "btn-show-all." It adds a left margin, resets any horizontal translation, and 
+applies a smooth transition effect to the horizontal translation property. */
+.btn-show-all > i {
+    margin-left: 10px;
+    transform: translateX(0);
+    transition: transform 0.3s ease-out;
+}
+
+/* Contact section */
+/* Note: The CSS for the ".contact-section" class creates a flex container with a column layout, centers 
+its content both vertically and horizontally, sets its text alignment to center, makes it take up the 
+full width of its parent, sets a specific height relative to the viewport height, adds padding, and sets 
+a background color. */
+.contact-section {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+    height: 80vh;
+    padding: 0 2rem;
+    background: var(--main-gray);
+}
+
+/* Note: The CSS for the ".contact-section-header > h2" selector sets a large font size of 6rem 
+specifically for h2 elements that are direct children of elements with the class 
+"contact-section-header." */
+.contact-section-header > h2 {
+    font-size: 6rem;
+}
+
+/* Note: the entire CSS rule within the media query is saying that when the viewport width is 28.75em or 
+less, the font size of h2 elements that are direct children of elements with the class 
+"contact-section-header" should be set to 4rem. */
+@media (max-width: 28.75em) {
+    .contact-section-header > h2 {
+        font-size: 4rem;
+    }
+}
+
+/* Note: The CSS for the ".contact-section-header > p" selector sets the font style of p elements that 
+are direct children of elements with the class "contact-section-header" to italic. */
+.contact-section-header > p {
+    font-style: italic;
+}
+
+/* Note: The CSS for the ".contact-links" class creates a flex container with centered content, 
+full-width responsiveness, a maximum width of 980px, a top margin for spacing, and the ability for 
+flex items to wrap onto new lines when the container's width is insufficient. */
+.contact-links {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    max-width: 980px;
+    margin-top: 4rem;
+    flex-wrap: wrap;
+}
+
+/* Note: The CSS for the ".contact-details" class sets the font size to 2.4rem, applies a subtle text 
+shadow for styling, and adds a transition effect to the transform property for smooth animations. */
+.contact-details {
+    font-size: 2.4rem;
+    text-shadow: 2px 2px 1px #1f1f1f;
+    transition: transform 0.3 ease-out;
+}
+
+/* Note: When an element with the class "contact-details" is hovered over, it will smoothly move 8px 
+down (vertically) due to the transformation applied. */
+.contact-details:hover {
+    transform: translateY(8px);
+}
+
+/* Footer */
+
+/* Note: The CSS for the footer selector styles the footer by setting the font weight, creating a 
+flexible layout using flex properties, providing equal spacing between child elements, adding padding, 
+setting a background color, and adding a top border for decorative purposes. */
+footer {
+    font-weight: 300;
+    display: flex;
+    justify-content: space-evenly;
+    padding: 2rem;
+    background: var(--main-gray);
+    border-top: 4px solid var(--main-red);
+}
+
+/* Note: The CSS for the footer > p selector adds a margin of 2rem to <p> elements that are direct 
+children of the <footer> element. */
+footer > p {
+    margin: 2rem;
+}
+
+/* Note: The CSS for the footer i selector sets the vertical alignment of <i> elements within the 
+<footer> to the middle. */
+footer i {
+    vertical-align: middle;
+}
+
+/* Note: Within the specified media query, the CSS for the <footer> element adjusts its layout for 
+screens with a maximum width of 28.75em or less. It changes the flex direction to a column layout and 
+centers the text content within the footer for a more suitable presentation on smaller screens. */
+@media (max-width: 28.75em) {
+    footer {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+

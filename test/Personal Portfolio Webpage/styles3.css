@@ -1,0 +1,142 @@
+@import url("https://fonts.googleapis.com/css?family=Raleway:400,500");
+/* Note: The CSS selector * targets all elements in the HTML document. The "margin: 0;" property sets the 
+margin of all elements to 0. The margin is the space outside the border of an element. The "padding: 0;" 
+property sets the padding of all elements to 0. The padding is the space between the content and the 
+border of an element. The "list-style: none;" property removes the default list-style (such as bullets 
+for unordered lists or numbering for ordered lists) from list items (<li> elements). The "vertical-align: 
+baseline;" property sets the vertical alignment of inline or inline-block elements to the baseline. The 
+baseline is the default line upon which inline elements are aligned. */
+* {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    vertical-align: baseline;
+}
+
+/* Note: The "position: relative;" property sets the positioning method for all div elements to 
+"relative." When an element is set to relative positioning, it is positioned relative to its normal 
+position in the document flow. This means you can use properties like top, right, bottom, and left to 
+adjust its position. The "z-index: 2;" property sets the stacking order (or z-index) for all div elements 
+to 2. The z-index property determines the order in which elements are stacked on the z-axis. */
+div {
+    position: relative;
+    z-index: 2;
+}
+
+/* Note: The "background-color: #333;" property sets the background color of the body to a dark gray 
+color represented by the hex code #333. The "color: #333;" property sets the text color of the body to 
+the same dark gray color (#333). This ensures a consistent text color against the background. The 
+"font-family: "Raleway", sans-serif;" property sets the font family for the text inside the body. It 
+specifies "Raleway" as the preferred font, and if that's not available, it falls back to a generic 
+sans-serif font. The "font-weight: 400;" property sets the font weight to 400, which is often the default 
+or normal weight for most fonts. It ensures a standard font weight for the text. The "display: flex;" 
+property sets the display value of the body to "flex." This turns the body into a flex container, 
+enabling flexible box layout for its child elements. The "justify-content: center;" property aligns the 
+content along the horizontal axis (main axis) in the center within the flex container. The 
+"align-items: center;" property aligns the content along the vertical axis (cross-axis) in the center 
+within the flex container. The "height: 100vh;" property sets the height of the body to 100% of the 
+viewport height (vh). It ensures that the body takes up the full height of the browser window. */
+body {
+    background-color: #333;
+    color: #333;
+    font-family: "Raleway", sans-serif;
+    font-weight: 400;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Note: The "width: 450px;" property sets the width of the .footer element to 450 pixels. The 
+"text-align: center;" property centers the text within the .footer. The "display: block;" property sets 
+the display value to "block." While block is the default value for most elements, this declaration 
+ensures that it's explicitly set to block. The "margin: 15px auto 30px auto;" property sets the margins 
+for the .footer. It uses the shorthand notation for the margin property with values for the top, right, 
+bottom, and left margins, respectively. In this case, it sets a top margin of 15 pixels, right and left 
+margins to "auto" (to horizontally center the element), and a bottom margin of 30 pixels. The 
+"font-size: 0.8em;" property sets the font size to 0.8 times the size of the parent element's font size. 
+The "color: #fff;" property sets the text color to white (#fff). There are also nested styles for 
+anchor components in the.footer that change the font weight, text decoration, and color. */
+.footer {
+    width: 450px;
+    text-align: center;
+    display: block;
+    margin: 15px auto 30px auto;
+    font-size: 0.8em;
+    color: #fff;
+    a {
+        font-weight: 500;
+        text-decoration: none;
+        color: #fff;
+    }
+}
+
+/* Note: The CSS rules for #quote-box are configuring various styles for a quote box. The box has rounded 
+corners, a specific width, padding, and a white background. The text and author sections are styled with 
+specific alignments, sizes, and spacing. The buttons within the box are styled with consistent height, 
+color, and padding, with additional hover effects. The code also uses nested styles for better 
+organization and readability. */
+#quote-box {
+    border-radius: 3px;
+    position: relative;
+    /* margin:8% auto auto auto; */
+    width: 450px;
+    padding: 40px 50px;
+    display: table;
+    background-color: #fff;
+    .quote-text {
+        i {
+            font-size: 1em;
+            margin-right: 0.4em;
+        }
+        text-align: center;
+        width: 450px;
+        height: auto;
+        clear: both;
+        font-weight: 500;
+        font-size: 1.75em;
+    }
+    .quote-author {
+        width: 450px;
+        height: auto;
+        clear: both;
+        padding-top: 20px;
+        font-size: 1em;
+        text-align: right;
+    }
+    .buttons {
+        width: 450px;
+        margin: auto;
+        display: block;
+        .button {
+            height: 38px;
+            border: none;
+            border-radius: 3px;
+            color: #fff;
+            background-color: #333;
+            outline: none;
+            font-size: 0.85em;
+            padding: 8px 18px 6px 18px;
+            margin-top: 30px;
+            opacity: 1;
+            cursor: pointer;
+            &:hover {
+                opacity: 0.9;
+            }
+            &#tweet-quote,
+            &#tumblr-quote {
+                float: left;
+                padding: 0px;
+                padding-top: 8px;
+                text-align: center;
+                font-size: 1.2em;
+                margin-right: 5px;
+                height: 30px;
+                width: 40px;
+            }
+            &#new-quote {
+                float: right;
+            }
+        }
+    }
+}

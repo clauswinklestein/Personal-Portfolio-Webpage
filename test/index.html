@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <title>Bernard Perez - Portfolio</title>
+    <style>
+        
+    </style>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    
+    <header class="site-header">
+        <div class="container">
+            <a href="#" class="logo">Bernard Born T. Perez</a>
+            <nav aria-label="Primary">
+                <ul class="nav-list">
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <section class="hero" aria-labelledby="intro-title">
+            <div class="container">
+                <div class="hero-grid">
+                    <div>
+                        <h2 id="intro-title">Hi, I'm Bernard Born T. Perez</h2>
+                        <p class="lead">I'm a third year computer science student. 
+                            I build simple, human-friendly web experiences.
+                        </p>
+                        <a class="btn" href="#projects">See my work</a>
+                    </div>
+                    <figure class="profile">
+                        <img src="images/user1.png.jpeg" alt="Portrait of Your Name">
+                        <figcaption>Based in Purok 13, Poblacion Prosperidad Agusan del Sur, PH</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="section" aria-labelledby="about-title">
+            <div class="container">
+                <h2 id="about-title">About</h2>
+                <p>I'm a beginner focused on clean, accessible interfaces. I enjoy CSS layout, semantic HTML, and learning by building.</p>
+                <p>I'm currently exploring the <strong>HTML/CSS</strong> fundamentals and crafting small projects. You can follow my progress on <a href="https://github.com/clauswinklestein" target="_blank" rel="noopener">GitHub</a> or contact me via <a href="bernardtantuanperez@gmail.com">Gmail</a>.</p>
+            </div>
+        </section>
+
+        <section id="projects" class="section" aria-labelledby="projects-title">
+            <div class="container">
+                <h2 id="projects-title">Projects</h2>
+                <div class="cards">
+                    <div class="card">
+                        <div class="card-body">
+                            <h3>Quote Generator</h3>
+                            <p>This project is a quote generating machine.</p>
+                            <a href="Personal Portfolio Webpage/index3.html" class="btn-outline">View Project</a>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-body">
+                            <h3>Tribute Page</h3>
+                            <p>This is project is a trubute page to Dr. Dr. Norman Borlaug.</p>
+                            <a href="Personal Portfolio Webpage/index2.html" class="btn-outline">View Project</a>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-body">
+                            <h3>Drum Machine</h3>
+                            <p>This project is a versatile drum machine that could produce different sounds based on
+                                the keys being inputted.</p>
+                            <a href="Personal Portfolio Webpage/index4.html" class="btn-outline">View Project</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" class="section" aria-labelledby="skills-title">
+            <div class="container">
+                <h2 id="skills-title">Skills</h2>
+                <ul class="chips" role="list">
+                    <li>HTML5</li>
+                    <li>CSS3</li>
+                    <li>Responsive Design</li>
+                    <li>Git & GitHub</li>
+                    <li>Accessibility</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="contact" class="section" aria-labelledby="contact-title">
+            <div class="container">
+                <h2 id="contact-title">Contact</h2>
+                <address>
+                    You can reach me at <a href="bernardtantuanperez@gmail.com">Gmail</a><br>
+                    Or connect with me on <a href="https://github.com/clauswinklestein" target="_blank" rel="noopener">GitHub</a>
+                </address>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        © <span id="year">2025</span> Bernard Born T. Perez. Built with HTML & CSS.
+    </footer>
+
+    <script>
+        // Note: This script sets the current year in the footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

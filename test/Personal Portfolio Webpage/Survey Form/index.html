@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <link rel="stylesheet" href="styles.css">
+    </head>
+    <body>
+        <div class="container">
+            <header class="header">
+                <!-- Note: This is the title of web page in the browser tab. -->
+                <h1 id="title" class="text-center">A User-Friendly IT Survey Form</h1>
+                <!-- Note: This is the description below the title -->
+                <p id="description" class="description text-center">
+                    Thank you for taking the time in filling out this survey
+                </p>
+            </header>
+            <!-- Note: This is the survey form that contains placeholder texts that needed to be filled 
+                out by the user. 
+            -->
+            <form id="survey-form">
+                <div class="form-group">
+                    <label id="name-label" for="name">Name</label>
+                    <input type="text" name="name" id="name" class="form-control" placeholder="Enter your name" required/>
+                </div>
+                <div class="form-group">
+                    <label id="email-label" for="email">Email</label>
+                    <input type="email" name="email" id="email" class="form-control" placeholder="Enter your email address" required/>
+                </div>
+                <!-- Note: This section of the survey form can be opted not to be filled-out. -->
+                <div class="form-group">
+                    <label id="number-label" for="number">Age<span class="clue">(optional)</span></label>
+                    <input type="number" name="age" id="number" min="10" max="99" class="form-control" placeholder="Age"/>
+                </div>
+                <!-- Note: This section of the form asks you about your current role with 6 varying 
+                    options. 
+                -->
+                <div class="form-group">
+                    <p>Which option best describes your current role?</p>
+                    <select id="dropdown" name="role" class="form-control" required>
+                        <option disabled selected value>Select current role</option>
+                        <option value="student">Student</option>
+                        <option value="job">Full Time Job</option>
+                        <option value="learner">Full Time Learner</option>
+                        <option value="preferNo">Prefer not to say</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <!-- Note: This section showcases the radio buttons in the survey form with 3 
+                    varying options.
+                -->
+                <div class="form-group">
+                    <p>Would you recommend this survey form to others?</p>
+                    <label>
+                        <input name="user-recommend" value="definitely" type="radio" class="input-radio" checked/>Definitely
+                    </label>
+
+                    <label>
+                        <input name="user-recommend" value="maybe" type="radio" class="input-radio" checked/>Maybe
+                    </label>
+
+                    <label>
+                        <input name="user-recommend" value="not-sure" type="radio" class="input-radio" checked/>Not sure
+                    </label>
+                </div>
+
+                <!-- Note: This section of the form is similar to that of the above "current role" 
+                    section, however it asks you about you're favorite colour. 
+                -->
+                <div class="form-group">
+                    <p>What is your favorite color?</p>
+                    <select id="most-like" name="mostLike" class="form-control" required>
+                        <option disabled selected value>Select an option</option>
+                        <option value="red">Red</option>
+                        <option value="orange">Orange</option>
+                        <option value="yellow">Yellow</option>
+                        <option value="green">Green</option>
+                        <option value="blue">Blue</option>
+                        <option value="indigo">Indigo</option>
+                        <option value="violet">Violet</option>
+                    </select>
+                </div>
+
+                <!-- Note: This is where the three options for IT security is asked. -->
+                <div class="form-group">
+                    <p>
+                        What would you like to see improved?
+                        <span class="clue">(Check all that apply)</span>
+                    </p>
+
+                    <label><input name="prefer" value="information-security" type="checkbox" class="input-checkbox"/>Information Security</label>
+                    <label><input name="prefer" value="data-safety" type="checkbox" class="input-checkbox"/>Data Safety</label>
+                    <label><input name="prefer" value="step-authentication" type="checkbox" class="input-checkbox"/>Two-Step Authentication</label>
+                </div>
+
+                <!-- Note: This is the suggestion box of where you will passed down you're suggestions 
+                    in order for this survey form to be more improved. 
+                -->
+                <div class="form-group">
+                    <p>Any comments or suggestions?</p>
+                    <textarea id="comments" class="input-textarea" name="comment" placeholder="Enter your comment here..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <button type="submit" id="submit" class="submit-button">Submit</button>
+                </div>
+            </form>
+        </div>
+    </body>
+</html>

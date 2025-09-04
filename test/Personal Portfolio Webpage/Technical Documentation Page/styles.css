@@ -1,0 +1,153 @@
+/* Note: this CSS rule defines a common set of styles for both the <html> and <body> elements, 
+specifying minimum width, text color, background color, font family, and line height. */
+html,
+body {
+    min-width: 290px;
+    color: #4d4e53;
+    background-color: #ffffff;
+    font-family: 'Open Sans', Arial, sans-serif;
+    line-height: 1.5;
+}
+
+/* Note: this CSS rule styles a fixed-position navigation bar (#navbar) with specific dimensions, 
+including width, height, and a right border with a semi-transparent color. */
+#navbar {
+    position: fixed;
+    min-width: 290px;
+    top: 0px;
+    left: 0px;
+    width: 300px;
+    height: 100%;
+    border-right: solid;
+    border-color: rgba(0, 22, 22, 0.4);
+}
+
+/* Note: This CSS rule styles a header element by setting its text color to black, providing margin 
+space around it, centering the text, adjusting the font size, and using a thinner font weight. */
+header {
+    color: black;
+    margin: 10px;
+    text-align: center;
+    font-size: 1.8em;
+    font-weight: thin;
+}
+
+/* Note: This CSS rule styles the header element within an element with the ID main-doc by aligning its 
+text to the left and removing any default margin. */
+#main-doc header {
+    text-align: left;
+    margin: 0px;
+}
+
+/* Note: this CSS rule styles the unordered list within the element with the ID navbar by setting its 
+height to 88%, removing padding, and applying overflow settings for both the vertical and horizontal 
+axes. */
+#navbar ul {
+    height: 88%;
+    padding: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* Note: This CSS rule styles the list items within the element with the ID navbar. It defines text 
+color, adds a top border, removes the default list item marker, sets a relative positioning context, 
+and ensures each item takes up the full width of its container. */
+#navbar li {
+    color: #4d4e53;
+    border-top: 1px solid;
+    list-style: none;
+    position: relative;
+    width: 100%;
+}
+
+/* Note: This CSS rule styles anchor links within the element with the ID navbar. It adjusts display, padding, text color, removes underlines, and changes the cursor to enhance the visual and interactive aspects of the navigation links. */
+#navbar a {
+    display: block;
+    padding: 10px 30px;
+    color: #4d4e53;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* Note: This CSS rule positions and styles an element with the ID main-doc. It uses absolute positioning,
+sets specific margins, and adds padding to control the layout and spacing of the element within the 
+document. */
+#main-doc {
+    position: absolute;
+    margin-left: 310px;
+    padding: 20px;
+    margin-bottom: 110px;
+}
+
+/* Note: This CSS rule applies styles to <article> elements that are descendants of <section> elements. 
+It sets the text color, margin, and font size for these elements. */
+section article {
+    color: #4d4e53;
+    margin: 15px;
+    font-size: 0.96em;
+}
+
+/* Note: This CSS rule adjusts the margins of <li> elements that are descendants of <section> elements, 
+providing spacing around these list items. */
+section li {
+    margin: 15px 0px 0px 20px;
+}
+
+/* Note: This CSS rule styles the <code> element to be a block-level element with specific text 
+alignment, white-space handling, and visual properties such as background color, padding, margin, and 
+border-radius. */
+code {
+    display: block;
+    text-align: left;
+    white-space: pre-line;
+    position: relative;
+    word-break: normal;
+    word-wrap: normal;
+    line-height: 2;
+    background-color: #f7f7f7;
+    padding: 15px;
+    margin: 10px;
+    border-radius: 5px;
+}
+
+/* Note: This media query is used to adjust the viewport for mobile phones */
+@media only screen and (max-width: 815px) {
+    /* For mobile phones: */
+    #navbar ul {
+        border: 1px solid;
+        height: 207px;
+    }
+
+    #navbar {
+        background-color: white;
+        position: absolute;
+        top: 0;
+        padding: 0;
+        margin: 0;
+        width: 100%;
+        max-height: 275px;
+        border: none;
+        z-index: 1;
+        border-bottom: 2px solid;
+    }
+
+    #main-doc {
+        position: relative;
+        margin-left: 0px;
+        margin-top: 270px;
+    }
+    @media only screen and (max-width: 400px) {
+        #main-doc {
+            margin-left: -10px;
+        }
+    }
+
+    code {
+        margin-left: -20px;
+        width: 100%;
+        padding: 15px;
+        padding-left: 10px;
+        padding-right: 45px;
+        min-width: 233px;
+    }
+}

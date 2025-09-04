@@ -1,0 +1,139 @@
+/* Note: the CSS rule for html is used to set a base font size of 10 pixels for the entire document, and 
+the comment provides information on how this choice simplifies rem unit calculations. */
+html {
+    /* Setting a base font size of 10px give us easier rem calculations
+       Info: 1rem === 10px, 1.5rem === 15px, 2rem === 20px and so forth
+     */
+    font-size: 10px;
+}
+
+/* Note: The CSS for the <body> element defines typography, alignment, and color properties to create a 
+visually consistent and readable layout for the document body. */
+body {
+    /* Native font stack https://getbootstrap.com/docs/4.2/content/reboot/#native-font-stack */
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto',
+      'Helvetica Neue', Arial, sans-serif;
+    font-size: 1.6rem;
+    line-height: 1.5;
+    text-align: center;
+    color: #333;
+    margin: 0;
+}
+
+/* Note: The CSS for h1 elements increases the font size to 4 times the root font size and removes the 
+default bottom margin, likely for design or layout purposes. The use of rem units ensures a responsive 
+and scalable font size.*/
+h1 {
+    font-size: 4rem;
+    margin-bottom: 0;
+}
+
+/* Note: This media query adjusts the styling of <h1> elements specifically for screens with a maximum 
+width of 460 pixels or less. It reduces the font size and adjusts the line height to optimize the layout 
+for smaller viewports, such as those found on mobile devices. */
+@media (max-width: 460px) {
+    h1 {
+        font-size: 3.5rem;
+        line-height: 1.2;
+    }
+}
+
+/* Note: The CSS for <h2> elements increases the font size to 3.25 times the root font size, likely for 
+design or layout purposes. The use of rem units ensures a responsive and scalable font size. */
+h2 {
+    font-size: 3.25rem;
+}
+
+/* Note: The CSS for anchor elements (<a>) sets the text color to a specific shade of blue (#477ca7).*/
+a {
+    color: #477ca7;
+}
+
+/* Note: The CSS for visited anchor elements (a:visited) sets the text color to a specific shade of 
+purple (#74638f). This is a common practice to differentiate visited links from unvisited ones, 
+providing a visual indication to users about their browsing history. */
+a:visited {
+    color: #74638f;
+}
+
+/* Note: The CSS for the element with the id of "main" sets margins, padding, border radius, and 
+background color to control its spacing, appearance, and overall style. */
+#main {
+    margin: 30px 8px;
+    padding: 15px;
+    border-radius: 5px;
+    background: #eee;
+}
+
+/* Note: Within the specified media query, the CSS adjusts the margin of the element with the id of 
+"main" to 0 when the viewport width is 460 pixels or less. */
+@media (max-width: 460px) {
+    #main {
+        margin: 0;
+    }
+}
+
+/* Note: The CSS for <img> elements is designed to make images responsive, prevent them from exceeding 
+their container's width, make them block-level for proper layout, maintain aspect ratio, and center them 
+horizontally within their container. */
+img {
+    max-width: 100%;
+    display: block;
+    height: auto;
+    margin: 0 auto;
+}
+
+/* Note: The CSS for the element with the id of "img-div" sets the background color to white, adds 10 
+pixels of padding around its content, and eliminates any default margin. These styles are often used to 
+create a visually distinct and well-contained area for the content within "img-div." */
+#img-div {
+    background: white;
+    padding: 10px;
+    margin: 0;
+}
+
+/* Note: The CSS for the element with the id of "img-caption" sets specific top and bottom margins while 
+keeping the right and left margins as 0, creating spacing above and below the element. */
+#img-caption {
+    margin: 15px 0 5px 0;
+}
+
+/* Note: Wthin the specified media query, the CSS adjusts the font size of the element with the id of 
+"img-caption" to 1.4rem when the viewport width is 460 pixels or less. */
+@media (max-width: 460px) {
+    #img-caption {
+        font-size: 1.4rem;
+    }
+}
+
+/* Note: The CSS for the element with the id of "headline" adds spacing above it with a top margin of 50 
+pixels and centers its text horizontally. */
+#headline {
+    margin: 50px 0;
+    text-align: center;
+}
+
+/* Note: The CSS for unordered list elements sets the maximum width, creates margins for spacing and 
+centering, specifies left text alignment, and adjusts the line height for better readability. */
+ul {
+    max-width: 550px;
+    margin: 0 auto 50px auto;
+    text-align: left;
+    line-height: 1.6;
+}
+
+/* Note: The CSS for list item elements sets vertical spacing around each item by adding a top margin of 
+16 pixels. This kind of styling is often used to control the spacing between list items, improving the 
+visual presentation and readability of lists on a webpage. */
+li {
+    margin: 16px 0;
+}
+
+/* Note: The CSS for <blockquote> elements sets the font style to italic, limits the maximum width, 
+creates margins for spacing and centering, and specifies left text alignment. */
+blockquote {
+    font-style: italic;
+    max-width: 545px;
+    margin: 0 auto 50px auto;
+    text-align: left;
+}
